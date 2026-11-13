@@ -107,6 +107,12 @@ endif()
 
 set(NO_MARCH_NATIVE ON CACHE BOOL "" FORCE)  # upstream turns this on for x86
 
+# libplist's soname changes between releases (.so.4 up to 2.7, .so.12 from
+# 2.8), so a receiver linked to the shared one breaks when the system moves to
+# another release. Link the static library where there is one. UxPlay's lib/
+# looks for LIBPLIST itself and keeps a value already in the cache.
+find_library(LIBPLIST NAMES libplist-2.0.a plist-2.0)
+
 # The subdirectories lib/ expects, which UxPlay's top level would normally add.
 foreach(_part llhttp playfair mdnsd)
   add_subdirectory(${uxplay_SOURCE_DIR}/lib/${_part} uxplay-${_part})
