@@ -11,7 +11,8 @@ Rules-Requires-Root: no
 Package: kodi-inputstream-airplay
 Section: libs
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, kodi-bin | kodi
+Depends: ${shlibs:Depends}, ${misc:Depends}, kodi-bin | kodi,
+         kodi-inputstream-adaptive
 Description: AirPlay receiver for Kodi
  Receives AirPlay screen mirroring, app video and audio, and plays them
  through Kodi's own pipeline.
